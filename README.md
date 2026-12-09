@@ -57,12 +57,14 @@
 
 ```bash
 uv run --frozen pytest -q tests/test_yearly_eval.py   # сквозной smoke-тест без сети после установки зависимостей
-uv run --frozen python -m recsys.yearly_eval          # реальные данные, нужен доступ на чтение S3
+uv run --frozen python -m recsys.yearly_eval -v       # реальные данные из S3, с логами этапов
 ```
 
 [Доступ к S3](src/recsys/data/README.md#доступ) нужен только для второго шага; MLflow не используется. Вместо S3 можно передать `--reviews <путь>` к очищенному Parquet с колонками `user_id`, `parent_asin`, `timestamp` (вся история до конца тестового года).
 
 Команда печатает путь `data/runs/<run_id>/`. Там лежат `manifest.json` с параметрами и хешами фолда, `metrics.json`, `timing.json` и папка `test_year=2022/` с моделью, входами и `top100.parquet` (`user_id`, `parent_asin`, `rank`). Пересчитать метрики без S3 и обучения: `uv run --frozen python -m recsys.evaluate data/runs/<run_id>/test_year=2022` (подставьте ID прогона).
+
+**Опциональный [MLflow](deploy/mlflow/README.md):** с доступом к серверу добавьте `--mlflow` и зависимость `--extra tracking`. Можно отправить уже готовый прогон без обучения: `uv run --frozen --extra tracking python -m recsys.tracking data/runs/<run_id>`. Без флага ни сервер, ни MLflow-клиент не нужны.
 
 **Сроки реализации:** 27.10 - 27.11
 

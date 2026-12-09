@@ -1,0 +1,39 @@
+name: recsys-mlflow
+services:
+  tracking:
+    image: ghcr.io/mlflow/mlflow:v3.18.1
+    user: "1000:1000"
+    working_dir: /state
+    environment:
+      HOME: /state
+      MLFLOW_DISABLE_TELEMETRY: "true"
+      MLFLOW_SERVER_ENABLE_JOB_EXECUTION: "false"
+      MLFLOW_ALLOW_MODEL_CODE_EXECUTION: "false"
+    command: >-
+      mlflow server --host 0.0.0.0 --port 5000 --workers 1
+      --backend-store-uri sqlite:////state/tracking.db
+      --serve-artifacts --artifacts-destination /state/artifacts
+      --allowed-hosts mlflow.leokh.dev,127.0.0.1:*,localhost:*
+    volumes:
+      - ./state:/state
+    networks: [backend]
+    restart: unless-stopped
+  gateway:
+    image: caddy:2-alpine
+    environment:
+      TEAM_HASH: ${TEAM_HASH:?Set bcrypt hash in .env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:5050:8080"
+    networks:
+      backend: {}
+      edge:
+        aliases: [recsys-mlflow-gateway]
+    restart: unless-stopped
+networks:
+  backend:
+    internal: true
+  edge:
+    external: true
+    name: app_default

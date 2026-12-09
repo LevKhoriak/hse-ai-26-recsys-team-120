@@ -16,7 +16,10 @@ from recsys.data.folds import yearly_fold
 from recsys.data.load import read_reviews
 from recsys.data.paths import dataset_uri
 from recsys.evaluate import evaluate
+from recsys.logging import get_logger, setup_logging
 from recsys.top_popular import fit
+
+log = get_logger("yearly_eval")
 
 
 def write_json(path: Path, data: object) -> None:
@@ -26,6 +29,12 @@ def write_json(path: Path, data: object) -> None:
 def run(year: int, category: str, root: Path, local: Path | None) -> Path:
     started = perf_counter()
     cols = ["user_id", "parent_asin", "timestamp"]
+    log.info(
+        "[1/5] Reading %s reviews for %s through %d",
+        "S3" if local is None else "local",
+        category,
+        year,
+    )
     if local is None:
         load_dotenv(".env", override=False)
         reviews = read_reviews(category, columns=cols, years=range(1970, year + 1))
@@ -33,6 +42,7 @@ def run(year: int, category: str, root: Path, local: Path | None) -> Path:
     else:
         reviews = pd.read_parquet(local, columns=cols)
         source = str(local.resolve())
+    log.info("[2/5] Preparing %d fold from %d reviews", year, len(reviews))
     train, targets = yearly_fold(reviews, year)
     del reviews
     if targets.empty:
@@ -43,6 +53,12 @@ def run(year: int, category: str, root: Path, local: Path | None) -> Path:
     fold.mkdir(parents=True, exist_ok=False)
     git = subprocess.run(
         ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
+    )
+    log.info(
+        "[3/5] Saving fold and fitting TopPopular: %d train pairs, %d targets → %s",
+        len(train),
+        len(targets),
+        fold,
     )
     train.to_parquet(fold / "train.parquet", index=False)
     targets.to_parquet(fold / "targets.parquet", index=False)
@@ -71,10 +87,13 @@ def run(year: int, category: str, root: Path, local: Path | None) -> Path:
     catalog = pd.concat([train.parent_asin, targets.parent_asin], ignore_index=True)
     fit(train, catalog).to_parquet(fold / "model.parquet", index=False)
     del train, targets, catalog
+    log.info("[4/5] Reloading model and writing top-100 recommendations")
     subprocess.run([sys.executable, "-m", "recsys.top_popular", str(fold)], check=True)
+    log.info("[5/5] Evaluating nDCG@50, nDCG@100 and coldness segments")
     metrics = evaluate(fold)
     write_json(folder / "metrics.json", metrics)
     write_json(folder / "timing.json", {"elapsed_seconds": perf_counter() - started})
+    log.info("Finished in %.1f s", perf_counter() - started)
     print(f"{folder}: nDCG@50={metrics['ndcg@50']}, nDCG@100={metrics['ndcg@100']}")
     return folder
 
@@ -87,8 +106,25 @@ def main() -> None:
     parser.add_argument(
         "--reviews", type=Path, help="Local cleaned review Parquet instead of S3"
     )
+    parser.add_argument(
+        "-v",
+        "--verbose",
+        action="store_true",
+        help="Log pipeline stages and elapsed time",
+    )
+    parser.add_argument(
+        "--mlflow",
+        action="store_true",
+        help="Publish summary to the shared tracking server",
+    )
     args = parser.parse_args()
-    run(args.year, args.category, args.runs_dir, args.reviews)
+    if args.verbose:
+        setup_logging()
+    folder = run(args.year, args.category, args.runs_dir, args.reviews)
+    if args.mlflow:
+        from recsys.tracking import publish_cli
+
+        publish_cli(folder)
 
 
 if __name__ == "__main__":
