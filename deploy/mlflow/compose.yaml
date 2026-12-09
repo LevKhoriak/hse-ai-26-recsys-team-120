@@ -14,6 +14,7 @@ services:
       --backend-store-uri sqlite:////state/tracking.db
       --serve-artifacts --artifacts-destination /state/artifacts
       --allowed-hosts mlflow.leokh.dev,127.0.0.1:*,localhost:*
+      --cors-allowed-origins https://mlflow.leokh.dev
     volumes:
       - ./state:/state
     networks: [backend]
