@@ -6,6 +6,9 @@ import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
+from recsys.popularity_model import TopPopular
+from recsys.serving import assemble
+
 TOP_K = 100
 
 
@@ -18,7 +21,9 @@ def fit(train: pd.DataFrame, catalog: pd.Series) -> pd.DataFrame:
 
 def recommend(fold: Path) -> None:
     """Only load inference inputs: model, seen pairs and query user IDs."""
-    items = pd.read_parquet(fold / "model.parquet")["parent_asin"].tolist()
+    model = TopPopular.load(fold / "model.parquet")
+    catalog = set(model.items)
+    cold = assemble(model.rank(TOP_K), (), catalog=catalog, seen=(), k=TOP_K)
     users = pd.read_parquet(fold / "queries.parquet")["user_id"]
     train = pd.read_parquet(fold / "train.parquet")
     histories = (
@@ -39,10 +44,15 @@ def recommend(fold: Path) -> None:
                 seen = histories.get(user)
                 if seen:
                     # At most len(seen) candidates can be removed from this prefix.
-                    result = [x for x in items[: TOP_K + len(seen)] if x not in seen]
-                    result = result[:TOP_K]
+                    result = assemble(
+                        model.rank(TOP_K + len(seen)),
+                        (),
+                        catalog=catalog,
+                        seen=seen,
+                        k=TOP_K,
+                    )
                 else:
-                    result = items[:TOP_K]
+                    result = cold
                 user_col.extend([user] * len(result))
                 item_col.extend(result)
                 ranks.extend(range(1, len(result) + 1))

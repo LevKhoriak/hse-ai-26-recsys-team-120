@@ -9,7 +9,9 @@ uv run --frozen --extra tracking python -m recsys.yearly_eval -v --mlflow
 uv run --frozen --extra tracking python -m recsys.tracking data/runs/<run_id>
 ```
 
-Эксперимент `yearly-eval` содержит параметры, nDCG@50/100, время и три отчёта: `manifest.json`, `metrics.json` (включая сегменты), `timing.json`. Parquet с пользовательскими данными не выгружаем. Привязка — тег `local_run_id` на сервере и `mlflow.json` в локальной папке. Повторная последовательная отправка того же завершённого прогона использует его ID.
+Эксперимент `yearly-eval` содержит параметры, nDCG@50/100, время и три отчёта: `manifest.json`, `metrics.json` (включая сегменты), `timing.json`. Для TopPopular в **Logged models** сохраняем загружаемый pyfunc (код ранжирования и таблица популярности). URI записан в теге `ranking_model_uri`: `mlflow.pyfunc.load_model(uri).predict(pd.DataFrame({"limit": [100]}))` возвращает упорядоченных кандидатов без фильтра истории. Общие правила итоговой выдачи применяет `recsys.serving.assemble`. Выдачу, историю и тестовые цели по пользователям не выгружаем. Тег `training_entrypoint` указывает исходный пайплайн, а `Source` может показывать скрипт импорта.
+
+Привязка — тег `local_run_id` на сервере и `mlflow.json` в локальной папке. Повторная последовательная отправка того же завершённого прогона использует его ID и добавляет пакет модели, если его не было.
 
 ## Сервер
 
