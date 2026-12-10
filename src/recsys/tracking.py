@@ -10,6 +10,8 @@ from uuid import UUID
 
 from dotenv import load_dotenv
 
+from recsys.model_export import EXPORTS
+
 EXPERIMENT = "yearly-eval"
 
 
@@ -44,11 +46,10 @@ def publish(folder: Path) -> str:
     metrics = read("metrics.json")
     timing = read("timing.json")
     local_id = UUID(manifest["run_id"]).hex
-    # Only the TopPopular table is approved here: it has item IDs and counts,
-    # not user histories, targets, or recommendations.
+    export = EXPORTS.get(manifest["model"])
     model_path = folder / f"test_year={int(manifest['test_year'])}" / "model.parquet"
-    if manifest["model"] == "TopPopular" and not model_path.is_file():
-        raise FileNotFoundError(f"Missing TopPopular artifact: {model_path}")
+    if export is not None and not model_path.is_file():
+        raise FileNotFoundError(f"Missing model artifact: {model_path}")
     mlflow.set_tracking_uri(uri)
     exp = mlflow.set_experiment(EXPERIMENT)
     client = mlflow.MlflowClient(tracking_uri=uri)
@@ -61,26 +62,21 @@ def publish(folder: Path) -> str:
     )
 
     def publish_model(run_id: str) -> None:
-        if manifest["model"] == "TopPopular":
-            from importlib.metadata import version
-
-            if not client.get_run(run_id).data.tags.get("ranking_model_uri"):
+        if export is not None:
+            with export.bundle() as code:
                 info = mlflow.pyfunc.log_model(
-                    name="TopPopular",
-                    loader_module="popularity_model",
-                    code_paths=[str(Path(__file__).with_name("popularity_model.py"))],
+                    name=manifest["model"],
+                    loader_module=export.loader_module,
+                    code_paths=[str(code)],
                     data_path=str(model_path),
-                    pip_requirements=[
-                        f"{lib}=={version(lib)}"
-                        for lib in ("pandas", "pyarrow", "mlflow-skinny")
-                    ],
+                    pip_requirements=export.pinned_requirements(),
                 )
-                client.set_tag(run_id, "ranking_model_uri", info.model_uri)
+            client.set_tag(run_id, "ranking_model_uri", info.model_uri)
         client.set_tag(run_id, "training_entrypoint", "recsys.yearly_eval")
 
     if existing:
         run_id = existing[0].info.run_id
-        if not existing[0].data.tags.get("ranking_model_uri"):
+        if export is not None and not existing[0].data.tags.get("ranking_model_uri"):
             with mlflow.start_run(run_id=run_id):
                 publish_model(run_id)
     else:

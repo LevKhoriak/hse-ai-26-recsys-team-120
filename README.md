@@ -62,7 +62,9 @@ uv run --frozen python -m recsys.yearly_eval -v       # реальные дан�
 
 [Доступ к S3](src/recsys/data/README.md#доступ) нужен только для второго шага; MLflow не используется. Вместо S3 можно передать `--reviews <путь>` к очищенному Parquet с колонками `user_id`, `parent_asin`, `timestamp` (вся история до конца тестового года).
 
-Команда печатает путь `data/runs/<run_id>/`. Там лежат `manifest.json` с параметрами и хешами фолда, `metrics.json`, `timing.json` и папка `test_year=2022/` с моделью, входами и `top100.parquet` (`user_id`, `parent_asin`, `rank`). Пересчитать метрики без S3 и обучения: `uv run --frozen python -m recsys.evaluate data/runs/<run_id>/test_year=2022` (подставьте ID прогона).
+Команда печатает путь `data/runs/<run_id>/`. Там лежат `manifest.json` с параметрами и хешами фолда, `metrics.json`, `timing.json` и папка `test_year=2022/` с моделью, входами (включая `catalog.parquet`) и `top100.parquet` (`user_id`, `parent_asin`, `rank`). Пересчитать метрики без S3 и обучения: `uv run --frozen python -m recsys.evaluate data/runs/<run_id>/test_year=2022` (подставьте ID прогона).
+
+**Код пайплайна:** [`yearly_eval.py`](src/recsys/yearly_eval.py) связывает шаги; [`models/`](src/recsys/models/) содержит обучение, загрузку и ранжирование; [`recommend.py`](src/recsys/recommend.py) строит выдачу через общие правила [`serving.py`](src/recsys/serving.py), не читая тестовые цели; [`evaluate.py`](src/recsys/evaluate.py) считает метрики по сохранённой выдаче. Модель выбирается через `--model` (пока `TopPopular`).
 
 **Опциональный [MLflow](deploy/mlflow/README.md):** с доступом к серверу добавьте `--mlflow` и зависимость `--extra tracking`. Можно отправить уже готовый прогон без обучения: `uv run --frozen --extra tracking python -m recsys.tracking data/runs/<run_id>`. Без флага ни сервер, ни MLflow-клиент не нужны.
 

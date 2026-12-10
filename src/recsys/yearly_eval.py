@@ -12,12 +12,13 @@ from uuid import uuid4
 import pandas as pd
 from dotenv import load_dotenv
 
-from recsys.data.folds import yearly_fold
+from recsys.data.folds import candidate_catalog, yearly_fold
 from recsys.data.load import read_reviews
 from recsys.data.paths import dataset_uri
 from recsys.evaluate import evaluate
 from recsys.logging import get_logger, setup_logging
-from recsys.top_popular import fit
+from recsys.model_selection import MODELS
+from recsys.recommend import TOP_K
 
 log = get_logger("yearly_eval")
 
@@ -26,7 +27,15 @@ def write_json(path: Path, data: object) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
-def run(year: int, category: str, root: Path, local: Path | None) -> Path:
+def run(
+    year: int,
+    category: str,
+    root: Path,
+    local: Path | None,
+    *,
+    model_name: str = "TopPopular",
+) -> Path:
+    model_type = MODELS[model_name]
     started = perf_counter()
     cols = ["user_id", "parent_asin", "timestamp"]
     log.info(
@@ -55,15 +64,18 @@ def run(year: int, category: str, root: Path, local: Path | None) -> Path:
         ["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=False
     )
     log.info(
-        "[3/5] Saving fold and fitting TopPopular: %d train pairs, %d targets → %s",
+        "[3/5] Saving fold and fitting %s: %d train pairs, %d targets → %s",
+        model_name,
         len(train),
         len(targets),
         fold,
     )
     train.to_parquet(fold / "train.parquet", index=False)
     targets.to_parquet(fold / "targets.parquet", index=False)
+    catalog = candidate_catalog(train, targets)
+    catalog.to_frame().to_parquet(fold / "catalog.parquet", index=False)
     hashes = {}
-    for name in ("train.parquet", "targets.parquet"):
+    for name in ("train.parquet", "targets.parquet", "catalog.parquet"):
         with (fold / name).open("rb") as stream:
             hashes[name] = hashlib.file_digest(stream, "sha256").hexdigest()
     write_json(
@@ -75,8 +87,8 @@ def run(year: int, category: str, root: Path, local: Path | None) -> Path:
             "test_year": year,
             "source": source,
             "fold_files_sha256": hashes,
-            "model": "TopPopular",
-            "k": 100,
+            "model": model_name,
+            "k": TOP_K,
             "train_pairs": len(train),
             "test_pairs": len(targets),
         },
@@ -84,11 +96,13 @@ def run(year: int, category: str, root: Path, local: Path | None) -> Path:
     targets[["user_id"]].drop_duplicates().to_parquet(
         fold / "queries.parquet", index=False
     )
-    catalog = pd.concat([train.parent_asin, targets.parent_asin], ignore_index=True)
-    fit(train, catalog).to_parquet(fold / "model.parquet", index=False)
+    model_type.fit(train, catalog).save(fold / "model.parquet")
     del train, targets, catalog
-    log.info("[4/5] Reloading model and writing top-100 recommendations")
-    subprocess.run([sys.executable, "-m", "recsys.top_popular", str(fold)], check=True)
+    log.info("[4/5] Reloading model and writing top-%d recommendations", TOP_K)
+    subprocess.run(
+        [sys.executable, "-m", "recsys.recommend", str(fold), "--model", model_name],
+        check=True,
+    )
     log.info("[5/5] Evaluating nDCG@50, nDCG@100 and coldness segments")
     metrics = evaluate(fold)
     write_json(folder / "metrics.json", metrics)
@@ -101,6 +115,7 @@ def run(year: int, category: str, root: Path, local: Path | None) -> Path:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--category", default="Amazon_Fashion")
+    parser.add_argument("--model", choices=MODELS, default="TopPopular")
     parser.add_argument("--year", type=int, default=2022)
     parser.add_argument("--runs-dir", type=Path, default=Path("data/runs"))
     parser.add_argument(
@@ -120,7 +135,9 @@ def main() -> None:
     args = parser.parse_args()
     if args.verbose:
         setup_logging()
-    folder = run(args.year, args.category, args.runs_dir, args.reviews)
+    folder = run(
+        args.year, args.category, args.runs_dir, args.reviews, model_name=args.model
+    )
     if args.mlflow:
         from recsys.tracking import publish_cli
 

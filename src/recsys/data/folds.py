@@ -21,3 +21,10 @@ def yearly_fold(reviews: pd.DataFrame, year: int) -> tuple[pd.DataFrame, pd.Data
         counts = targets[key].map(train[key].value_counts()).fillna(0)
         targets[col] = pd.cut(counts, bins, labels=labels)
     return train, targets
+
+
+def candidate_catalog(train: pd.DataFrame, targets: pd.DataFrame) -> pd.Series:
+    """Retrospective catalog: items observed by the end of the test year."""
+    return pd.concat(
+        [train["parent_asin"], targets["parent_asin"]], ignore_index=True
+    ).drop_duplicates()
