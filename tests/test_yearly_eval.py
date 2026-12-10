@@ -1,6 +1,8 @@
 """End-to-end oracle: actual prepare/save/subprocess reload/rank/evaluate."""
 
 import json
+import subprocess
+import sys
 from math import log2
 from pathlib import Path
 
@@ -9,6 +11,7 @@ import pytest
 
 from recsys.data.folds import PAIR
 from recsys.evaluate import evaluate
+from recsys.experiment_config import load_config
 from recsys.yearly_eval import run
 
 
@@ -55,3 +58,60 @@ def test_cutoffs_and_misses(tmp_path: Path) -> None:
     assert m["users"] == 4
     assert m["ndcg@50"] == pytest.approx(1 / log2(51) / 4)
     assert m["ndcg@100"] == pytest.approx(sum(1 / log2(i) for i in (51, 52, 101)) / 4)
+
+
+def test_toml_runs_multiple_folds_and_pools_by_user(tmp_path: Path) -> None:
+    rows = [
+        ("old", "A", "2020-01-01"),
+        ("u", "B", "2021-01-01"),
+        ("u", "A", "2022-01-01"),
+        ("v", "C", "2022-01-01"),
+        ("w", "C", "2022-01-01"),
+    ]
+    local = tmp_path / "reviews.parquet"
+    pd.DataFrame(rows, columns=[*PAIR, "timestamp"]).to_parquet(local, index=False)
+    config = tmp_path / "experiment.toml"
+    config.write_text(
+        'category = "fixture"\nyears = [2021, 2022]\n'
+        f"reviews = {json.dumps(str(local))}\n"
+        '[model]\nname = "TopPopular"\n'
+    )
+    override = tmp_path / "out"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "recsys.yearly_eval",
+            "--config",
+            str(config),
+            "--runs-dir",
+            str(override),
+        ],
+        check=True,
+    )
+    (folder,) = override.iterdir()
+    effective = json.loads((folder / "config.json").read_text())
+    assert effective["runs_dir"] == str(override)
+    assert effective["years"] == [2021, 2022]
+    scores = json.loads((folder / "metrics.json").read_text())
+    assert scores["users"] == 4  # u counts in both folds
+    first, last = (scores["by_year"][year] for year in ("2021", "2022"))
+    assert (first["users"], last["users"]) == (1, 3)
+    assert scores["ndcg@50"] == pytest.approx((1 / log2(3) + 2) / 4)
+    cold = next(
+        c for c in scores["segments"] if c["user_bucket"] == c["item_bucket"] == "0"
+    )
+    assert cold["users"] == 3
+    assert cold["ndcg@50"] == pytest.approx((1 / log2(3) + 1) / 3)
+    for year in (2021, 2022):
+        assert (folder / f"test_year={year}" / "top100.parquet").is_file()
+
+
+@pytest.mark.parametrize(
+    "text", ["years = [2022, 2022]", "years = [true]", "yaers = [2022]"]
+)
+def test_invalid_toml_rejected(tmp_path: Path, text: str) -> None:
+    config = tmp_path / "invalid.toml"
+    config.write_text(text)
+    with pytest.raises(ValueError):
+        load_config(config)

@@ -47,9 +47,23 @@ def publish(folder: Path) -> str:
     timing = read("timing.json")
     local_id = UUID(manifest["run_id"]).hex
     export = EXPORTS.get(manifest["model"])
-    model_path = folder / f"test_year={int(manifest['test_year'])}" / "model.parquet"
-    if export is not None and not model_path.is_file():
-        raise FileNotFoundError(f"Missing model artifact: {model_path}")
+    years = manifest.get("test_years") or [manifest["test_year"]]
+    models = (
+        {
+            int(year): folder / f"test_year={int(year)}" / "model.parquet"
+            for year in years
+        }
+        if export is not None
+        else {}
+    )
+    for model_path in models.values():
+        if not model_path.is_file():
+            raise FileNotFoundError(f"Missing model artifact: {model_path}")
+    year_labels = ",".join(map(str, years))
+
+    def model_tag(year: int) -> str:
+        return "ranking_model_uri" if len(years) == 1 else f"ranking_model_uri.{year}"
+
     mlflow.set_tracking_uri(uri)
     exp = mlflow.set_experiment(EXPERIMENT)
     client = mlflow.MlflowClient(tracking_uri=uri)
@@ -61,39 +75,48 @@ def publish(folder: Path) -> str:
         max_results=1,
     )
 
-    def publish_model(run_id: str) -> None:
-        if export is not None:
-            with export.bundle() as code:
+    def publish_models(run_id: str, selected_years: list[int]) -> None:
+        if export is None or not selected_years:
+            return
+        with export.bundle() as code:
+            for year in selected_years:
+                name = manifest["model"]
+                if len(years) > 1:
+                    name = f"{name}-{year}"
                 info = mlflow.pyfunc.log_model(
-                    name=manifest["model"],
+                    name=name,
                     loader_module=export.loader_module,
                     code_paths=[str(code)],
-                    data_path=str(model_path),
+                    data_path=str(models[year]),
                     pip_requirements=export.pinned_requirements(),
                 )
-            client.set_tag(run_id, "ranking_model_uri", info.model_uri)
-        client.set_tag(run_id, "training_entrypoint", "recsys.yearly_eval")
+                client.set_tag(run_id, model_tag(year), info.model_uri)
 
     if existing:
         run_id = existing[0].info.run_id
-        if export is not None and not existing[0].data.tags.get("ranking_model_uri"):
+        missing = [
+            year for year in models if not existing[0].data.tags.get(model_tag(year))
+        ]
+        if missing:
             with mlflow.start_run(run_id=run_id):
-                publish_model(run_id)
+                publish_models(run_id, missing)
     else:
         with mlflow.start_run(
             experiment_id=exp.experiment_id,
-            run_name=" / ".join(
-                str(manifest[k]) for k in ("model", "category", "test_year")
-            ),
+            run_name=f"{manifest['model']} / {manifest['category']} / {year_labels}",
             tags={
                 "local_run_id": local_id,
                 "git_sha": manifest.get("git_sha") or "unknown",
+                "training_entrypoint": "recsys.yearly_eval",
             },
         ) as run:
             run_id = run.info.run_id
-            mlflow.log_params(
-                {k: manifest[k] for k in ("category", "test_year", "model", "k")}
-            )
+            params = {k: manifest[k] for k in ("category", "model", "k")}
+            if len(years) == 1:
+                params["test_year"] = years[0]
+            else:
+                params["test_years"] = year_labels
+            mlflow.log_params(params)
             mlflow.log_metrics(
                 {
                     "ndcg_at_50": metrics["ndcg@50"],
@@ -105,9 +128,10 @@ def publish(folder: Path) -> str:
                 synchronous=True,
             )
             # Explicit allowlist: never upload per-user history or predictions.
-            for name in ("manifest.json", "metrics.json", "timing.json"):
-                mlflow.log_artifact(str(folder / name))
-            publish_model(run_id)
+            for name in ("manifest.json", "metrics.json", "timing.json", "config.json"):
+                if (folder / name).is_file():
+                    mlflow.log_artifact(str(folder / name))
+            publish_models(run_id, list(models))
     (folder / "mlflow.json").write_text(
         json.dumps(
             {
