@@ -13,7 +13,7 @@ from uuid import uuid4
 import pandas as pd
 from dotenv import load_dotenv
 
-from recsys.data.folds import candidate_catalog, yearly_fold
+from recsys.data.folds import PAIR, candidate_catalog, yearly_fold
 from recsys.data.load import read_reviews
 from recsys.data.paths import dataset_uri
 from recsys.evaluate import FoldMetrics, evaluate, pool_folds
@@ -21,6 +21,7 @@ from recsys.experiment_config import ExperimentConfig, load_config
 from recsys.logging import get_logger, setup_logging
 from recsys.model_selection import MODELS
 from recsys.recommend import TOP_K
+from recsys.training import FitAndSave, prepare_training
 
 log = get_logger("yearly_eval")
 
@@ -30,10 +31,14 @@ def write_json(path: Path, data: object) -> None:
 
 
 def _run_fold(
-    reviews: pd.DataFrame, year: int, folder: Path, config: ExperimentConfig
+    reviews: pd.DataFrame,
+    year: int,
+    folder: Path,
+    config: ExperimentConfig,
+    fit_and_save: FitAndSave,
 ) -> tuple[FoldMetrics, dict[str, object]]:
     log.info("Preparing %d fold from %d loaded reviews", year, len(reviews))
-    train, targets = yearly_fold(reviews, year)
+    train, targets = yearly_fold(reviews, year, train_timestamps=True)
     if targets.empty:
         raise ValueError(f"No new test pairs for {config.category} in {year}")
     fold = folder / f"test_year={year}"
@@ -45,7 +50,7 @@ def _run_fold(
         len(train),
         len(targets),
     )
-    train.to_parquet(fold / "train.parquet", index=False)
+    train[PAIR].to_parquet(fold / "train.parquet", index=False)
     targets.to_parquet(fold / "targets.parquet", index=False)
     catalog = candidate_catalog(train, targets)
     catalog.to_frame().to_parquet(fold / "catalog.parquet", index=False)
@@ -62,7 +67,7 @@ def _run_fold(
     targets[["user_id"]].drop_duplicates().to_parquet(
         fold / "queries.parquet", index=False
     )
-    MODELS[config.model].fit(train, catalog).save(fold / "model.parquet")
+    fit_and_save(train, catalog, year, fold / "model.parquet")
     del train, targets, catalog
     log.info("Reloading model and writing top-%d for %d", TOP_K, year)
     subprocess.run(
@@ -94,6 +99,7 @@ def run_experiment(config: ExperimentConfig) -> Path:
     else:
         reviews = pd.read_parquet(config.reviews, columns=cols)
         source = str(config.reviews.resolve())
+    fit_and_save, model_config = prepare_training(config)
     run_id = uuid4().hex
     folder = config.runs_dir / run_id
     folder.mkdir(parents=True, exist_ok=False)
@@ -102,7 +108,7 @@ def run_experiment(config: ExperimentConfig) -> Path:
         {
             "category": config.category,
             "years": list(config.years),
-            "model": {"name": config.model},
+            "model": model_config,
             "runs_dir": str(config.runs_dir.resolve()),
             "reviews": str(config.reviews.resolve()) if config.reviews else None,
         },
@@ -113,7 +119,7 @@ def run_experiment(config: ExperimentConfig) -> Path:
     annual: dict[int, FoldMetrics] = {}
     folds = []
     for year in config.years:
-        metrics, details = _run_fold(reviews, year, folder, config)
+        metrics, details = _run_fold(reviews, year, folder, config, fit_and_save)
         annual[year] = metrics
         folds.append(details)
     manifest: dict[str, object] = {
@@ -191,6 +197,7 @@ def main() -> None:
             category=args.category if args.category is not None else base.category,
             years=tuple(args.year) if args.year is not None else base.years,
             model=args.model if args.model is not None else base.model,
+            logistic=base.logistic if args.model in (None, base.model) else None,
             runs_dir=args.runs_dir if args.runs_dir is not None else base.runs_dir,
             reviews=args.reviews if args.reviews is not None else base.reviews,
         )

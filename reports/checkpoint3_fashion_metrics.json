@@ -1,0 +1,2409 @@
+{
+  "category": "Amazon_Fashion",
+  "test": {
+    "TopPopular": {
+      "run_id": "4ae2139744ed47a48bc3bcadd55517d1",
+      "users": 1759315,
+      "targets": 1929207,
+      "ndcg@50": 0.009416788350429769,
+      "ndcg@100": 0.010754678527626517,
+      "segments": [
+        {
+          "user_bucket": "0",
+          "item_bucket": "0",
+          "users": 878373,
+          "targets": 928241,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "1",
+          "users": 144913,
+          "targets": 146187,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "2–4",
+          "users": 174842,
+          "targets": 176805,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "5–19",
+          "users": 196484,
+          "targets": 199144,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "20+",
+          "users": 223523,
+          "targets": 225872,
+          "ndcg@50": 0.07010793699538256
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "0",
+          "users": 85646,
+          "targets": 96528,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "1",
+          "users": 14496,
+          "targets": 14771,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "2–4",
+          "users": 16726,
+          "targets": 17075,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "5–19",
+          "users": 17351,
+          "targets": 17820,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "20+",
+          "users": 17409,
+          "targets": 17743,
+          "ndcg@50": 0.056812795923413
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "0",
+          "users": 39907,
+          "targets": 59180,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "1",
+          "users": 6911,
+          "targets": 7314,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "2–4",
+          "users": 7580,
+          "targets": 8072,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "5–19",
+          "users": 7212,
+          "targets": 7696,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "20+",
+          "users": 6473,
+          "targets": 6759,
+          "ndcg@50": 0.045312793797564824
+        }
+      ],
+      "by_year": {
+        "2017": {
+          "users": 327485,
+          "targets": 367964,
+          "ndcg@50": 0.008560227022438388,
+          "ndcg@100": 0.010218750474820251,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 164201,
+              "targets": 175909,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 29222,
+              "targets": 29570,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 36839,
+              "targets": 37399,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 46456,
+              "targets": 47398,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 42761,
+              "targets": 43569,
+              "ndcg@50": 0.06431205151504679
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 11215,
+              "targets": 13157,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2145,
+              "targets": 2192,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2727,
+              "targets": 2818,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3110,
+              "targets": 3235,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2566,
+              "targets": 2651,
+              "ndcg@50": 0.04750544278367122
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 4041,
+              "targets": 5881,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 830,
+              "targets": 891,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 982,
+              "targets": 1070,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1077,
+              "targets": 1203,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 910,
+              "targets": 1021,
+              "ndcg@50": 0.034399558226840245
+            }
+          ]
+        },
+        "2018": {
+          "users": 330889,
+          "targets": 365871,
+          "ndcg@50": 0.007824484192993461,
+          "ndcg@100": 0.008667839680211458,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 157649,
+              "targets": 166469,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 29681,
+              "targets": 30009,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 39063,
+              "targets": 39624,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 44341,
+              "targets": 45079,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 40029,
+              "targets": 40573,
+              "ndcg@50": 0.061832740635356
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 14254,
+              "targets": 16128,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2902,
+              "targets": 2990,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 3607,
+              "targets": 3701,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3895,
+              "targets": 4054,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3047,
+              "targets": 3135,
+              "ndcg@50": 0.052296888484297026
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 6022,
+              "targets": 8080,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1366,
+              "targets": 1434,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1571,
+              "targets": 1664,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1604,
+              "targets": 1708,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1165,
+              "targets": 1223,
+              "ndcg@50": 0.036883799961338795
+            }
+          ]
+        },
+        "2019": {
+          "users": 368860,
+          "targets": 407839,
+          "ndcg@50": 0.008243295082473843,
+          "ndcg@100": 0.009260252577522768,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 189498,
+              "targets": 201424,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 31315,
+              "targets": 31625,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 38402,
+              "targets": 38869,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 40068,
+              "targets": 40627,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 40558,
+              "targets": 41006,
+              "ndcg@50": 0.07156105511199304
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 18359,
+              "targets": 21178,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 3191,
+              "targets": 3259,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 3895,
+              "targets": 3989,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3780,
+              "targets": 3883,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3192,
+              "targets": 3255,
+              "ndcg@50": 0.05246686700840311
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 8366,
+              "targets": 12409,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1426,
+              "targets": 1498,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1796,
+              "targets": 1910,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1597,
+              "targets": 1684,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1180,
+              "targets": 1223,
+              "ndcg@50": 0.044824894277582385
+            }
+          ]
+        },
+        "2020": {
+          "users": 286779,
+          "targets": 308982,
+          "ndcg@50": 0.009783932760937815,
+          "ndcg@100": 0.011597269968453176,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 143771,
+              "targets": 149953,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 22596,
+              "targets": 22751,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 27065,
+              "targets": 27261,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 29442,
+              "targets": 29658,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 34315,
+              "targets": 34526,
+              "ndcg@50": 0.07695145439934592
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 14879,
+              "targets": 16467,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2481,
+              "targets": 2504,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2825,
+              "targets": 2866,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 2843,
+              "targets": 2883,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2847,
+              "targets": 2885,
+              "ndcg@50": 0.05867977008503577
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 7464,
+              "targets": 11701,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1315,
+              "targets": 1416,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1431,
+              "targets": 1534,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1355,
+              "targets": 1464,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1079,
+              "targets": 1113,
+              "ndcg@50": 0.039244404383287544
+            }
+          ]
+        },
+        "2021": {
+          "users": 284650,
+          "targets": 306405,
+          "ndcg@50": 0.01006025649140308,
+          "ndcg@100": 0.011293571604018875,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 150416,
+              "targets": 156988,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 20714,
+              "targets": 20807,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 21716,
+              "targets": 21843,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 22453,
+              "targets": 22591,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 37171,
+              "targets": 37366,
+              "ndcg@50": 0.0715113859845155
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 17018,
+              "targets": 18679,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2317,
+              "targets": 2349,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2320,
+              "targets": 2338,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 2189,
+              "targets": 2215,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3046,
+              "targets": 3088,
+              "ndcg@50": 0.06292108813387998
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 8431,
+              "targets": 13547,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1185,
+              "targets": 1248,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1108,
+              "targets": 1178,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 969,
+              "targets": 1007,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1135,
+              "targets": 1161,
+              "ndcg@50": 0.05301878439141648
+            }
+          ]
+        },
+        "2022": {
+          "users": 160652,
+          "targets": 172146,
+          "ndcg@50": 0.015341327916923081,
+          "ndcg@100": 0.017117630303557955,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 72838,
+              "targets": 77498,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 11385,
+              "targets": 11425,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 11757,
+              "targets": 11809,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 13724,
+              "targets": 13791,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 28689,
+              "targets": 28832,
+              "ndcg@50": 0.07823464853829416
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 9921,
+              "targets": 10919,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 1460,
+              "targets": 1477,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 1352,
+              "targets": 1363,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 1534,
+              "targets": 1550,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2711,
+              "targets": 2729,
+              "ndcg@50": 0.06699122075154022
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 5583,
+              "targets": 7562,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 789,
+              "targets": 827,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 692,
+              "targets": 716,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 610,
+              "targets": 630,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1004,
+              "targets": 1018,
+              "ndcg@50": 0.06336860702079744
+            }
+          ]
+        }
+      }
+    },
+    "ItemKNN": {
+      "run_id": "2c1056ef76254a0d85f2044925978947",
+      "users": 1759315,
+      "targets": 1929207,
+      "ndcg@50": 0.009236707005424599,
+      "ndcg@100": 0.010581066681901624,
+      "segments": [
+        {
+          "user_bucket": "0",
+          "item_bucket": "0",
+          "users": 878373,
+          "targets": 928241,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "1",
+          "users": 144913,
+          "targets": 146187,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "2–4",
+          "users": 174842,
+          "targets": 176805,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "5–19",
+          "users": 196484,
+          "targets": 199144,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "20+",
+          "users": 223523,
+          "targets": 225872,
+          "ndcg@50": 0.07010793699538256
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "0",
+          "users": 85646,
+          "targets": 96528,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "1",
+          "users": 14496,
+          "targets": 14771,
+          "ndcg@50": 0.0003557434729088689
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "2–4",
+          "users": 16726,
+          "targets": 17075,
+          "ndcg@50": 0.00029816674283627165
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "5–19",
+          "users": 17351,
+          "targets": 17820,
+          "ndcg@50": 0.000823722146967372
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "20+",
+          "users": 17409,
+          "targets": 17743,
+          "ndcg@50": 0.04287302037742112
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "0",
+          "users": 39907,
+          "targets": 59180,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "1",
+          "users": 6911,
+          "targets": 7314,
+          "ndcg@50": 0.0006640546796631853
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "2–4",
+          "users": 7580,
+          "targets": 8072,
+          "ndcg@50": 0.0009061454592185562
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "5–19",
+          "users": 7212,
+          "targets": 7696,
+          "ndcg@50": 0.0012411681276273383
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "20+",
+          "users": 6473,
+          "targets": 6759,
+          "ndcg@50": 0.024921611172655723
+        }
+      ],
+      "by_year": {
+        "2017": {
+          "users": 327485,
+          "targets": 367964,
+          "ndcg@50": 0.008483163603485104,
+          "ndcg@100": 0.010138442784611438,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 164201,
+              "targets": 175909,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 29222,
+              "targets": 29570,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 36839,
+              "targets": 37399,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 46456,
+              "targets": 47398,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 42761,
+              "targets": 43569,
+              "ndcg@50": 0.06431205151504679
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 11215,
+              "targets": 13157,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2145,
+              "targets": 2192,
+              "ndcg@50": 0.0005882794905095175
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2727,
+              "targets": 2818,
+              "ndcg@50": 0.000864029038176759
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3110,
+              "targets": 3235,
+              "ndcg@50": 0.0018472076701813794
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2566,
+              "targets": 2651,
+              "ndcg@50": 0.037128125756634794
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 4041,
+              "targets": 5881,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 830,
+              "targets": 891,
+              "ndcg@50": 0.0017809805009633003
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 982,
+              "targets": 1070,
+              "ndcg@50": 0.0012238789069064153
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1077,
+              "targets": 1203,
+              "ndcg@50": 0.0006172708730551499
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 910,
+              "targets": 1021,
+              "ndcg@50": 0.0179916341608728
+            }
+          ]
+        },
+        "2018": {
+          "users": 330889,
+          "targets": 365871,
+          "ndcg@50": 0.007719880284464539,
+          "ndcg@100": 0.008572630331057138,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 157649,
+              "targets": 166469,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 29681,
+              "targets": 30009,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 39063,
+              "targets": 39624,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 44341,
+              "targets": 45079,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 40029,
+              "targets": 40573,
+              "ndcg@50": 0.061832740635356
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 14254,
+              "targets": 16128,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2902,
+              "targets": 2990,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 3607,
+              "targets": 3701,
+              "ndcg@50": 0.0002772387025228722
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3895,
+              "targets": 4054,
+              "ndcg@50": 0.0012730855431302799
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3047,
+              "targets": 3135,
+              "ndcg@50": 0.04166669691880749
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 6022,
+              "targets": 8080,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1366,
+              "targets": 1434,
+              "ndcg@50": 0.00016666928894359663
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1571,
+              "targets": 1664,
+              "ndcg@50": 0.000471967582156957
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1604,
+              "targets": 1708,
+              "ndcg@50": 0.0025832329112193387
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1165,
+              "targets": 1223,
+              "ndcg@50": 0.023047736993832293
+            }
+          ]
+        },
+        "2019": {
+          "users": 368860,
+          "targets": 407839,
+          "ndcg@50": 0.008089116277126041,
+          "ndcg@100": 0.009114595015726331,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 189498,
+              "targets": 201424,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 31315,
+              "targets": 31625,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 38402,
+              "targets": 38869,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 40068,
+              "targets": 40627,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 40558,
+              "targets": 41006,
+              "ndcg@50": 0.07156105511199304
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 18359,
+              "targets": 21178,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 3191,
+              "targets": 3259,
+              "ndcg@50": 0.0008244844103953173
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 3895,
+              "targets": 3989,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3780,
+              "targets": 3883,
+              "ndcg@50": 0.00040533412613588893
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3192,
+              "targets": 3255,
+              "ndcg@50": 0.03837677095884512
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 8366,
+              "targets": 12409,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1426,
+              "targets": 1498,
+              "ndcg@50": 0.0002220292162739698
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1796,
+              "targets": 1910,
+              "ndcg@50": 0.0016123379405749007
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1597,
+              "targets": 1684,
+              "ndcg@50": 0.0009544235529682286
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1180,
+              "targets": 1223,
+              "ndcg@50": 0.024930699754523885
+            }
+          ]
+        },
+        "2020": {
+          "users": 286779,
+          "targets": 308982,
+          "ndcg@50": 0.009595036978974613,
+          "ndcg@100": 0.011392699080780739,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 143771,
+              "targets": 149953,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 22596,
+              "targets": 22751,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 27065,
+              "targets": 27261,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 29442,
+              "targets": 29658,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 34315,
+              "targets": 34526,
+              "ndcg@50": 0.07695145439934592
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 14879,
+              "targets": 16467,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2481,
+              "targets": 2504,
+              "ndcg@50": 0.00040306328093510683
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2825,
+              "targets": 2866,
+              "ndcg@50": 0.0005773202667509584
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 2843,
+              "targets": 2883,
+              "ndcg@50": 0.000214947812681012
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2847,
+              "targets": 2885,
+              "ndcg@50": 0.04306062226882619
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 7464,
+              "targets": 11701,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1315,
+              "targets": 1416,
+              "ndcg@50": 0.0004352408955040226
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1431,
+              "targets": 1534,
+              "ndcg@50": 0.000263523538941983
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1355,
+              "targets": 1464,
+              "ndcg@50": 0.000991179883133297
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1079,
+              "targets": 1113,
+              "ndcg@50": 0.025474194645894493
+            }
+          ]
+        },
+        "2021": {
+          "users": 284650,
+          "targets": 306405,
+          "ndcg@50": 0.009839114487725821,
+          "ndcg@100": 0.011085149614252299,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 150416,
+              "targets": 156988,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 20714,
+              "targets": 20807,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 21716,
+              "targets": 21843,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 22453,
+              "targets": 22591,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 37171,
+              "targets": 37366,
+              "ndcg@50": 0.0715113859845155
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 17018,
+              "targets": 18679,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2317,
+              "targets": 2349,
+              "ndcg@50": 0.00011396984142105778
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2320,
+              "targets": 2338,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 2189,
+              "targets": 2215,
+              "ndcg@50": 0.00045682960255824577
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3046,
+              "targets": 3088,
+              "ndcg@50": 0.04877505891647813
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 8431,
+              "targets": 13547,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1185,
+              "targets": 1248,
+              "ndcg@50": 0.0016830737440179837
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1108,
+              "targets": 1178,
+              "ndcg@50": 0.001491345936125882
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 969,
+              "targets": 1007,
+              "ndcg@50": 0.001126363496065596
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1135,
+              "targets": 1161,
+              "ndcg@50": 0.02800234846800141
+            }
+          ]
+        },
+        "2022": {
+          "users": 160652,
+          "targets": 172146,
+          "ndcg@50": 0.014824803963908596,
+          "ndcg@100": 0.016645096927851273,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 72838,
+              "targets": 77498,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 11385,
+              "targets": 11425,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 11757,
+              "targets": 11809,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 13724,
+              "targets": 13791,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 28689,
+              "targets": 28832,
+              "ndcg@50": 0.07823464853829416
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 9921,
+              "targets": 10919,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 1460,
+              "targets": 1477,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 1352,
+              "targets": 1363,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 1534,
+              "targets": 1550,
+              "ndcg@50": 0.00029052105542931285
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2711,
+              "targets": 2729,
+              "ndcg@50": 0.048132106819556916
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 5583,
+              "targets": 7562,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 789,
+              "targets": 827,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 692,
+              "targets": 716,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 610,
+              "targets": 630,
+              "ndcg@50": 0.00030211284122738717
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1004,
+              "targets": 1018,
+              "ndcg@50": 0.02928988166529053
+            }
+          ]
+        }
+      }
+    },
+    "LogisticRanker": {
+      "run_id": "27d09b7266684bf68dbeea5b392d03ce",
+      "users": 1759315,
+      "targets": 1929207,
+      "ndcg@50": 0.009281177161751879,
+      "ndcg@100": 0.010571776774580236,
+      "segments": [
+        {
+          "user_bucket": "0",
+          "item_bucket": "0",
+          "users": 878373,
+          "targets": 928241,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "1",
+          "users": 144913,
+          "targets": 146187,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "2–4",
+          "users": 174842,
+          "targets": 176805,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "5–19",
+          "users": 196484,
+          "targets": 199144,
+          "ndcg@50": 0.0
+        },
+        {
+          "user_bucket": "0",
+          "item_bucket": "20+",
+          "users": 223523,
+          "targets": 225872,
+          "ndcg@50": 0.07010793699538256
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "0",
+          "users": 85646,
+          "targets": 96528,
+          "ndcg@50": 0.002760982279639692
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "1",
+          "users": 14496,
+          "targets": 14771,
+          "ndcg@50": 0.005056568259485828
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "2–4",
+          "users": 16726,
+          "targets": 17075,
+          "ndcg@50": 0.006360532663703424
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "5–19",
+          "users": 17351,
+          "targets": 17820,
+          "ndcg@50": 0.008471632930894125
+        },
+        {
+          "user_bucket": "1",
+          "item_bucket": "20+",
+          "users": 17409,
+          "targets": 17743,
+          "ndcg@50": 0.011323780139698321
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "0",
+          "users": 39907,
+          "targets": 59180,
+          "ndcg@50": 0.0020191880258933043
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "1",
+          "users": 6911,
+          "targets": 7314,
+          "ndcg@50": 0.004623047265461379
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "2–4",
+          "users": 7580,
+          "targets": 8072,
+          "ndcg@50": 0.006420354747336886
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "5–19",
+          "users": 7212,
+          "targets": 7696,
+          "ndcg@50": 0.007850029805165066
+        },
+        {
+          "user_bucket": "2+",
+          "item_bucket": "20+",
+          "users": 6473,
+          "targets": 6759,
+          "ndcg@50": 0.010695484859450504
+        }
+      ],
+      "by_year": {
+        "2017": {
+          "users": 327485,
+          "targets": 367964,
+          "ndcg@50": 0.008647002743198939,
+          "ndcg@100": 0.010292659763876201,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 164201,
+              "targets": 175909,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 29222,
+              "targets": 29570,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 36839,
+              "targets": 37399,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 46456,
+              "targets": 47398,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 42761,
+              "targets": 43569,
+              "ndcg@50": 0.06431205151504679
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 11215,
+              "targets": 13157,
+              "ndcg@50": 0.0028257311862667674
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2145,
+              "targets": 2192,
+              "ndcg@50": 0.0024653588771669757
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2727,
+              "targets": 2818,
+              "ndcg@50": 0.006977558222907717
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3110,
+              "targets": 3235,
+              "ndcg@50": 0.009709932220390786
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2566,
+              "targets": 2651,
+              "ndcg@50": 0.020178319443923176
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 4041,
+              "targets": 5881,
+              "ndcg@50": 0.0016297422591020942
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 830,
+              "targets": 891,
+              "ndcg@50": 0.0038873972093673346
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 982,
+              "targets": 1070,
+              "ndcg@50": 0.005096286943285707
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1077,
+              "targets": 1203,
+              "ndcg@50": 0.009047291293853418
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 910,
+              "targets": 1021,
+              "ndcg@50": 0.020441762132615903
+            }
+          ]
+        },
+        "2018": {
+          "users": 330889,
+          "targets": 365871,
+          "ndcg@50": 0.00781780078939169,
+          "ndcg@100": 0.008680481398787594,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 157649,
+              "targets": 166469,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 29681,
+              "targets": 30009,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 39063,
+              "targets": 39624,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 44341,
+              "targets": 45079,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 40029,
+              "targets": 40573,
+              "ndcg@50": 0.061832740635356
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 14254,
+              "targets": 16128,
+              "ndcg@50": 0.0021045019220820296
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2902,
+              "targets": 2990,
+              "ndcg@50": 0.0048186938730337735
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 3607,
+              "targets": 3701,
+              "ndcg@50": 0.004642566416562284
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3895,
+              "targets": 4054,
+              "ndcg@50": 0.007591947087584674
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3047,
+              "targets": 3135,
+              "ndcg@50": 0.016629644457172185
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 6022,
+              "targets": 8080,
+              "ndcg@50": 0.0026485862624856687
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1366,
+              "targets": 1434,
+              "ndcg@50": 0.0028542669696476892
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1571,
+              "targets": 1664,
+              "ndcg@50": 0.00656153273191592
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1604,
+              "targets": 1708,
+              "ndcg@50": 0.009638188276431798
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1165,
+              "targets": 1223,
+              "ndcg@50": 0.014571692815824305
+            }
+          ]
+        },
+        "2019": {
+          "users": 368860,
+          "targets": 407839,
+          "ndcg@50": 0.008203144950079153,
+          "ndcg@100": 0.009197057415409066,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 189498,
+              "targets": 201424,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 31315,
+              "targets": 31625,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 38402,
+              "targets": 38869,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 40068,
+              "targets": 40627,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 40558,
+              "targets": 41006,
+              "ndcg@50": 0.07156105511199304
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 18359,
+              "targets": 21178,
+              "ndcg@50": 0.002488648165385143
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 3191,
+              "targets": 3259,
+              "ndcg@50": 0.004765703360932834
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 3895,
+              "targets": 3989,
+              "ndcg@50": 0.004655337688988563
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 3780,
+              "targets": 3883,
+              "ndcg@50": 0.008713161274143287
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3192,
+              "targets": 3255,
+              "ndcg@50": 0.01286264527264585
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 8366,
+              "targets": 12409,
+              "ndcg@50": 0.0012180145682744352
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1426,
+              "targets": 1498,
+              "ndcg@50": 0.0029638228317802073
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1796,
+              "targets": 1910,
+              "ndcg@50": 0.006426029932039194
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1597,
+              "targets": 1684,
+              "ndcg@50": 0.007292216475559314
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1180,
+              "targets": 1223,
+              "ndcg@50": 0.011292585184335777
+            }
+          ]
+        },
+        "2020": {
+          "users": 286779,
+          "targets": 308982,
+          "ndcg@50": 0.00961746234771611,
+          "ndcg@100": 0.011315597808324284,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 143771,
+              "targets": 149953,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 22596,
+              "targets": 22751,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 27065,
+              "targets": 27261,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 29442,
+              "targets": 29658,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 34315,
+              "targets": 34526,
+              "ndcg@50": 0.07695145439934592
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 14879,
+              "targets": 16467,
+              "ndcg@50": 0.003051415402829908
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2481,
+              "targets": 2504,
+              "ndcg@50": 0.004938172171994784
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2825,
+              "targets": 2866,
+              "ndcg@50": 0.00750506858452211
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 2843,
+              "targets": 2883,
+              "ndcg@50": 0.006946551023783075
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2847,
+              "targets": 2885,
+              "ndcg@50": 0.007304721115958633
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 7464,
+              "targets": 11701,
+              "ndcg@50": 0.001768786446197208
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1315,
+              "targets": 1416,
+              "ndcg@50": 0.005538592909554744
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1431,
+              "targets": 1534,
+              "ndcg@50": 0.004875214093506224
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 1355,
+              "targets": 1464,
+              "ndcg@50": 0.007632064603073295
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1079,
+              "targets": 1113,
+              "ndcg@50": 0.007933414928549506
+            }
+          ]
+        },
+        "2021": {
+          "users": 284650,
+          "targets": 306405,
+          "ndcg@50": 0.009684112158361463,
+          "ndcg@100": 0.010840076856007684,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 150416,
+              "targets": 156988,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 20714,
+              "targets": 20807,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 21716,
+              "targets": 21843,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 22453,
+              "targets": 22591,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 37171,
+              "targets": 37366,
+              "ndcg@50": 0.0715113859845155
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 17018,
+              "targets": 18679,
+              "ndcg@50": 0.002145666674511523
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 2317,
+              "targets": 2349,
+              "ndcg@50": 0.005264259275597594
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 2320,
+              "targets": 2338,
+              "ndcg@50": 0.005445331181798791
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 2189,
+              "targets": 2215,
+              "ndcg@50": 0.008257677027974747
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 3046,
+              "targets": 3088,
+              "ndcg@50": 0.005801484319967116
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 8431,
+              "targets": 13547,
+              "ndcg@50": 0.0020674445565256735
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 1185,
+              "targets": 1248,
+              "ndcg@50": 0.005714449729360775
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 1108,
+              "targets": 1178,
+              "ndcg@50": 0.005368929833866091
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 969,
+              "targets": 1007,
+              "ndcg@50": 0.006629129971210927
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1135,
+              "targets": 1161,
+              "ndcg@50": 0.00773350310315986
+            }
+          ]
+        },
+        "2022": {
+          "users": 160652,
+          "targets": 172146,
+          "ndcg@50": 0.01474893193231649,
+          "ndcg@100": 0.0163893861554814,
+          "segments": [
+            {
+              "user_bucket": "0",
+              "item_bucket": "0",
+              "users": 72838,
+              "targets": 77498,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "1",
+              "users": 11385,
+              "targets": 11425,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "2–4",
+              "users": 11757,
+              "targets": 11809,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "5–19",
+              "users": 13724,
+              "targets": 13791,
+              "ndcg@50": 0.0
+            },
+            {
+              "user_bucket": "0",
+              "item_bucket": "20+",
+              "users": 28689,
+              "targets": 28832,
+              "ndcg@50": 0.07823464853829416
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "0",
+              "users": 9921,
+              "targets": 10919,
+              "ndcg@50": 0.004754851905738622
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "1",
+              "users": 1460,
+              "targets": 1477,
+              "ndcg@50": 0.00984364092700276
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "2–4",
+              "users": 1352,
+              "targets": 1363,
+              "ndcg@50": 0.01379083106733385
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "5–19",
+              "users": 1534,
+              "targets": 1550,
+              "ndcg@50": 0.01073137593303305
+            },
+            {
+              "user_bucket": "1",
+              "item_bucket": "20+",
+              "users": 2711,
+              "targets": 2729,
+              "ndcg@50": 0.005592832213890796
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "0",
+              "users": 5583,
+              "targets": 7562,
+              "ndcg@50": 0.003084614837710192
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "1",
+              "users": 789,
+              "targets": 827,
+              "ndcg@50": 0.008292937039054985
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "2–4",
+              "users": 692,
+              "targets": 716,
+              "ndcg@50": 0.012842791767331918
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "5–19",
+              "users": 610,
+              "targets": 630,
+              "ndcg@50": 0.004918170565963592
+            },
+            {
+              "user_bucket": "2+",
+              "item_bucket": "20+",
+              "users": 1004,
+              "targets": 1018,
+              "ndcg@50": 0.0029790005743025433
+            }
+          ]
+        }
+      }
+    }
+  },
+  "logistic_validation_2016": {
+    "TopPopular": {
+      "run_id": "677f93ce234e4a299617378707ff8913",
+      "ndcg@50": 0.010604994371520305,
+      "ndcg@100": 0.011612562624462117
+    },
+    "Популярность, C=1": {
+      "run_id": "53f01c7b81af4e12a8baade56a4cb5a5",
+      "ndcg@50": 0.010604994371520305,
+      "ndcg@100": 0.011612562624462117
+    },
+    "Популярность + названия, C=0.0001": {
+      "run_id": "df226d509b624d3fb70499d454fee58f",
+      "ndcg@50": 0.010605046436171264,
+      "ndcg@100": 0.011612651712164721
+    },
+    "Популярность + названия, C=1": {
+      "run_id": "7de191e4524649918214788457558528",
+      "ndcg@50": 0.010760795281377808,
+      "ndcg@100": 0.011809024965180059
+    }
+  }
+}

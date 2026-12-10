@@ -3953,6 +3953,7 @@ dependencies = [
     { name = "pydantic-settings" },
     { name = "python-dotenv" },
     { name = "s3fs" },
+    { name = "scikit-learn" },
     { name = "scipy" },
     { name = "tqdm" },
     { name = "urllib3" },
@@ -3964,7 +3965,6 @@ tracking = [
 ]
 train = [
     { name = "open-clip-torch" },
-    { name = "scikit-learn" },
     { name = "torch" },
 ]
 
@@ -4000,7 +4000,7 @@ requires-dist = [
     { name = "pydantic-settings", specifier = ">=2.16.0" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
     { name = "s3fs", extras = ["boto3"], specifier = ">=2025.1" },
-    { name = "scikit-learn", marker = "extra == 'train'", specifier = ">=1.9.1" },
+    { name = "scikit-learn", specifier = ">=1.9.1" },
     { name = "scipy", specifier = ">=1.18.1" },
     { name = "torch", marker = "extra == 'train'", specifier = ">=2.14.1" },
     { name = "tqdm", specifier = ">=4.70.1" },

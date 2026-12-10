@@ -51,7 +51,7 @@
 
 ### Этап 2. Первые ML-модели
 
-[Протокол оценки (разбиение, метрики и разрезы)](reports/evaluation_protocol.md) · [Как добавить или заменить бейзлайн](#как-добавить-или-заменить-бейзлайн)
+[Протокол оценки (разбиение, метрики и разрезы)](reports/evaluation_protocol.md) · [Результаты чекпойнта (`ML.ipynb`)](notebooks/ML.ipynb) · [Как добавить или заменить бейзлайн](#как-добавить-или-заменить-бейзлайн)
 
 **Первый локальный прогон: TopPopular, Fashion, тест за 2022 год.** Из корня репозитория:
 
@@ -72,7 +72,15 @@ uv run --frozen python -m recsys.yearly_eval --config configs/top_popular_fashio
 
 Команда печатает путь `data/runs/<run_id>/`. Там лежат `config.json` с фактическими настройками, `manifest.json` с хешами, `metrics.json` и `timing.json`. Для каждого года — отдельная папка `test_year=<год>/` с моделью, входами, выдачей `top100.parquet` и метриками. Общая nDCG взвешивает каждый год по числу оцениваемых пользователей. Пересчитать конкретный фолд без S3 и обучения: `uv run --frozen python -m recsys.evaluate data/runs/<run_id>/test_year=2022` (подставьте ID прогона).
 
-**Код пайплайна:** [`yearly_eval.py`](src/recsys/yearly_eval.py) связывает шаги; [`models/`](src/recsys/models/) содержит обучение, загрузку и ранжирование; [`recommend.py`](src/recsys/recommend.py) строит выдачу через общие правила [`serving.py`](src/recsys/serving.py), не читая тестовые цели; [`evaluate.py`](src/recsys/evaluate.py) считает метрики по сохранённой выдаче. Модель выбирается через `--model` (пока `TopPopular`).
+**Логистический бейзлайн (Fashion, первый прогон за 2022):**
+
+```bash
+uv run --frozen python -m recsys.yearly_eval --config configs/logistic_fashion.toml --year 2022 -v
+```
+
+Уберите `--year 2022` для всех шести фолдов. [Протокол обучения и результаты](reports/logistic_fashion.md). `LogisticRanker` ранжирует тот же каталог по двум признакам: `log1p` числа пользователей с отзывом и косинусное сходство TF-IDF названия товара с профилем из названий в истории. Без истории или названия вклад сходства равен нулю. `c` задаёт регуляризацию; для абляции укажите `[model].features = "popularity"` вместо `"title"`. Для полностью локального прогона с текстом задайте `reviews` и `[model].titles` (Parquet с `parent_asin`, `title`, одна строка на товар), иначе названия загружаются из S3 в локальный кеш.
+
+**Код пайплайна:** [`yearly_eval.py`](src/recsys/yearly_eval.py) связывает шаги; [`training.py`](src/recsys/training.py) передаёт модели входы обучения; [`models/`](src/recsys/models/) содержит обучение, загрузку и ранжирование; [`recommend.py`](src/recsys/recommend.py) строит выдачу через общие правила [`serving.py`](src/recsys/serving.py), не читая тестовые цели; [`evaluate.py`](src/recsys/evaluate.py) считает метрики по сохранённой выдаче.
 
 **Опциональный [MLflow](deploy/mlflow/README.md):** с доступом к серверу добавьте `--mlflow` и зависимость `--extra tracking`. Можно отправить уже готовый прогон без обучения: `uv run --frozen --extra tracking python -m recsys.tracking data/runs/<run_id>`. Без флага ни сервер, ни MLflow-клиент не нужны.
 
@@ -94,7 +102,7 @@ uv run --frozen python -m recsys.yearly_eval --config configs/top_popular_fashio
 #### Как добавить или заменить бейзлайн
 
 1. **Реализуйте модель** в [`src/recsys/models/`](src/recsys/models/) по примеру [`TopPopular`](src/recsys/models/top_popular.py): `fit(train, catalog)` возвращает обученную модель; `save(path)` / `load(path)` сохраняют и загружают её из `model.parquet`; `rank(limit, *, history)` возвращает до `limit` уникальных ID из каталога в порядке убывания релевантности. `history` — товары пользователя из train; неперсонализированная модель может её игнорировать. `catalog` задаёт допустимые товары, а не тестовые метки.
-2. **Добавьте имя и класс** в словарь `MODELS` в [`model_selection.py`](src/recsys/model_selection.py), например `"ItemKNN": ItemKNN`. Затем поменяйте `[model].name` в копии [TOML-конфига](configs/top_popular_fashion.toml) или переопределите имя флагом `--model ItemKNN`.
+2. **Зарегистрируйте модель** в [`model_selection.py`](src/recsys/model_selection.py): если для обучения достаточно пар и каталога, добавьте её в `PAIR_MODELS`, например `"ItemKNN": ItemKNN`. Для модели с дополнительными входами, как `LogisticRanker`, используйте `MODELS` и настройте передачу входов в [`training.py`](src/recsys/training.py). Затем поменяйте `[model].name` в TOML или переопределите имя флагом `--model`.
 3. **Сначала проверьте один фолд**, затем запустите те же годы, что у TopPopular:
 
    ```bash
@@ -102,7 +110,7 @@ uv run --frozen python -m recsys.yearly_eval --config configs/top_popular_fashio
      --config configs/top_popular_fashion.toml --model ItemKNN --year 2022 -v
    ```
 
-   Пример заработает после регистрации `ItemKNN`. Уберите `--year 2022` для всех лет из конфига.
+   Уберите `--year 2022` для всех лет из конфига.
 
 **Не меняйте `serving.py` и `evaluate.py` под модель.** Исключение знакомых товаров и отсечка топа общие. Инференс не читает файл тестовых целей — оценщик использует его после построения выдачи. Публикация метрик в MLflow работает без упаковки модели; если нужен загружаемый артефакт новой модели, добавьте отдельное описание экспорта в [`model_export.py`](src/recsys/model_export.py).
 

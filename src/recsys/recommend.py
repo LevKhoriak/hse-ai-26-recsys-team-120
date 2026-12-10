@@ -3,22 +3,15 @@
 import argparse
 from collections.abc import Collection
 from pathlib import Path
-from typing import Protocol
 
 import pandas as pd
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from recsys.model_selection import MODELS
+from recsys.model_selection import MODELS, CandidateRanker
 from recsys.serving import assemble
 
 TOP_K = 100
-
-
-class CandidateRanker(Protocol):
-    def rank(self, limit: int, *, history: Collection[str]) -> list[str]:
-        """Rank up to limit distinct candidates from the fitted catalog."""
-        ...
 
 
 def write_recommendations(

@@ -7,12 +7,17 @@ USER_BUCKETS = ["0", "1", "2+"]
 ITEM_BUCKETS = ["0", "1", "2–4", "5–19", "20+"]
 
 
-def yearly_fold(reviews: pd.DataFrame, year: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def yearly_fold(
+    reviews: pd.DataFrame, year: int, *, train_timestamps: bool = False
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     start = pd.Timestamp(year, 1, 1, tz="UTC")
     end = pd.Timestamp(year + 1, 1, 1, tz="UTC")
     first = reviews.groupby(PAIR, sort=False, observed=True)["timestamp"].min()
     first = pd.to_datetime(first, utc=True)
-    train = first[first < start].index.to_frame(index=False)
+    earlier = first[first < start]
+    train = earlier.index.to_frame(index=False)
+    if train_timestamps:
+        train["timestamp"] = earlier.array
     targets = first[(first >= start) & (first < end)].index.to_frame(index=False)
     for key, col, bins, labels in [
         ("user_id", "user_bucket", [-1, 0, 1, float("inf")], USER_BUCKETS),
