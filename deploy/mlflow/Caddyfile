@@ -1,0 +1,12 @@
+{
+	admin off
+}
+
+:8080 {
+	basic_auth {
+		recsys-team {$TEAM_HASH}
+	}
+	reverse_proxy tracking:5000 {
+		header_up -Authorization
+	}
+}

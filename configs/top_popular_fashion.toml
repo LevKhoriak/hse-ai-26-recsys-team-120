@@ -1,0 +1,6 @@
+# Paths supplied in this file are relative to the working directory.
+category = "Amazon_Fashion"
+years = [2017, 2018, 2019, 2020, 2021, 2022]
+
+[model]
+name = "TopPopular"
