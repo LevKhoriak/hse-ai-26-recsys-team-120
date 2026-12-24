@@ -29,6 +29,7 @@ class Settings(BaseSettings):
     # git-ignored. Absolute, so notebooks and scripts share one cache
     cache_dir: Path = _ROOT / "data" / "cache"
     models_dir: Path = Path("data/models")
+    database_url: str = "sqlite:///data/recsys.db"
 
 
 @cache

@@ -1,5 +1,7 @@
 """Request and response schemas."""
 
+from datetime import datetime
+
 from pydantic import BaseModel, Field
 
 
@@ -26,3 +28,19 @@ class ModelResponse(BaseModel):
     name: str
     ndcg_50: float
     is_active: bool
+
+
+class HistoryResponse(BaseModel):
+    id: int
+    created_at: datetime
+    model: str
+    history: list[str]
+    items: list[str]
+    duration_ms: float
+
+
+class StatsResponse(BaseModel):
+    total: int
+    p50_ms: float
+    p95_ms: float
+    p99_ms: float
