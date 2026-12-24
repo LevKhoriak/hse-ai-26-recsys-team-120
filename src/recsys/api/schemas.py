@@ -44,3 +44,12 @@ class StatsResponse(BaseModel):
     p50_ms: float
     p95_ms: float
     p99_ms: float
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str
+
+
+class DeleteResponse(BaseModel):
+    deleted: int

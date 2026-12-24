@@ -20,7 +20,9 @@ dependencies = [
     "pandas>=3.0.6",
     "pyarrow>=26.0.0",
     "pydantic-settings>=2.16.0",
+    "pyjwt>=2.15.1",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
     "s3fs[boto3]>=2025.1",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
@@ -64,6 +66,7 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
 strict = true
+plugins = ["pydantic.mypy"]
 
 # Dependencies without bundled type information.
 [[tool.mypy.overrides]]
@@ -74,3 +77,6 @@ ignore_missing_imports = true
 python-interpreter-path = '.venv/bin/python'
 project-includes = ["src", "tests", "notebooks"]
 search-path = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]

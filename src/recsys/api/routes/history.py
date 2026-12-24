@@ -5,9 +5,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from recsys.api.auth import get_current_user
 from recsys.api.db import get_session
-from recsys.api.schemas import HistoryResponse
-from recsys.api.service import get_history
+from recsys.api.schemas import DeleteResponse, HistoryResponse
+from recsys.api.service import clear_history, get_history
 
 router = APIRouter(tags=["history"])
 
@@ -20,3 +21,11 @@ def read_history(
 ) -> list[HistoryResponse]:
     """Последние запросы к модели, новые сверху."""
     return get_history(session, limit, offset)
+
+
+@router.delete("/history", dependencies=[Depends(get_current_user)])
+def delete_history(
+    session: Annotated[Session, Depends(get_session)],
+) -> DeleteResponse:
+    """Удаляет всю историю. Нужен токен."""
+    return DeleteResponse(deleted=clear_history(session))

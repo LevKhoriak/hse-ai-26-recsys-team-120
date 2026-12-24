@@ -5,7 +5,7 @@ from functools import cache
 from pathlib import Path
 
 import numpy as np
-from sqlalchemy import select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from recsys.api.db import Prediction
@@ -55,3 +55,10 @@ def get_stats(session: Session) -> StatsResponse:
 
     p50, p95, p99 = np.percentile(durations, [50, 95, 99])
     return StatsResponse(total=len(durations), p50_ms=p50, p95_ms=p95, p99_ms=p99)
+
+
+def clear_history(session: Session) -> int:
+    total = session.scalar(select(func.count(Prediction.id))) or 0
+    session.execute(delete(Prediction))
+    session.commit()
+    return total
