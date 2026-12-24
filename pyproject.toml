@@ -8,7 +8,9 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "alembic>=1.20.1",
     "boto3>=1.43.106",
+    "fastapi>=0.166.0",
     "fsspec>=2026.9.0",
     "huggingface-hub>=2.2.0",
     "ipykernel>=7.4.0",
@@ -16,14 +18,19 @@ dependencies = [
     "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "pandas>=3.0.6",
+    "psycopg[binary]>=3.3.11",
     "pyarrow>=26.0.0",
     "pydantic-settings>=2.16.0",
+    "pyjwt>=2.15.1",
     "python-dotenv>=1.2.4",
+    "python-multipart>=0.0.34",
     "s3fs[boto3]>=2025.1",
     "scikit-learn>=1.9.1",
     "scipy>=1.18.1",
+    "sqlalchemy>=2.1.10",
     "tqdm>=4.70.1",
     "urllib3>=2.8.0",
+    "uvicorn>=0.56.0",
 ]
 
 [project.optional-dependencies]
@@ -58,8 +65,12 @@ dev = [
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
 
+[tool.ruff.lint.per-file-ignores]
+"notebooks/EDA/graphic_eda_fashion.ipynb" = ["E501"]
+
 [tool.mypy]
 strict = true
+plugins = ["pydantic.mypy"]
 
 # Dependencies without bundled type information.
 [[tool.mypy.overrides]]
@@ -70,3 +81,6 @@ ignore_missing_imports = true
 python-interpreter-path = '.venv/bin/python'
 project-includes = ["src", "tests", "notebooks"]
 search-path = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
