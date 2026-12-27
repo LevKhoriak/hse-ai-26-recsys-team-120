@@ -15,6 +15,10 @@ class HealthResponse(BaseModel):
     status: str
 
 
+class ErrorResponse(BaseModel):
+    detail: str
+
+
 class ForwardRequest(BaseModel):
     history: list[str]
     k: int = Field(default=10, ge=1, le=100)

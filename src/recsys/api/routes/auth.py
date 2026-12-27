@@ -11,12 +11,17 @@ from recsys.api.auth import (
     create_token,
     get_auth_settings,
 )
-from recsys.api.schemas import TokenResponse
+from recsys.api.schemas import ErrorResponse, TokenResponse
 
 router = APIRouter(tags=["auth"])
 
 
-@router.post("/auth/token")
+@router.post(
+    "/auth/token",
+    responses={
+        401: {"model": ErrorResponse, "description": "Неверный логин или пароль"}
+    },
+)
 def login(
     form: Annotated[OAuth2PasswordRequestForm, Depends()],
     settings: Annotated[AuthSettings, Depends(get_auth_settings)],

@@ -16,5 +16,5 @@ router = APIRouter(tags=["stats"])
 def read_stats(
     session: Annotated[Session, Depends(get_session)],
 ) -> StatsResponse:
-    """Сколько было запросов и как быстро отвечает модель."""
+    """Число успешных запросов с замером и квантили времени обработки /forward."""
     return get_stats(session)

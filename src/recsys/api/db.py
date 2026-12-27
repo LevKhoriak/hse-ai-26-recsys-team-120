@@ -25,6 +25,7 @@ class Prediction(Base):
     history: Mapped[list[str]] = mapped_column(JSON)
     items: Mapped[list[str]] = mapped_column(JSON)
     duration_ms: Mapped[float]
+    response_ms: Mapped[float | None]
 
 
 @cache

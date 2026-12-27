@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from recsys.api.auth import get_current_user
 from recsys.api.db import get_session
-from recsys.api.schemas import DeleteResponse, HistoryResponse
+from recsys.api.schemas import DeleteResponse, ErrorResponse, HistoryResponse
 from recsys.api.service import clear_history, get_history
 
 router = APIRouter(tags=["history"])
@@ -23,7 +23,17 @@ def read_history(
     return get_history(session, limit, offset)
 
 
-@router.delete("/history", dependencies=[Depends(get_current_user)])
+@router.delete(
+    "/history",
+    dependencies=[Depends(get_current_user)],
+    responses={
+        401: {
+            "model": ErrorResponse,
+            "description": "Токен отсутствует, недействителен или просрочен",
+            "headers": {"WWW-Authenticate": {"schema": {"type": "string"}}},
+        }
+    },
+)
 def delete_history(
     session: Annotated[Session, Depends(get_session)],
 ) -> DeleteResponse:

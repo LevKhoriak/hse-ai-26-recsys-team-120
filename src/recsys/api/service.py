@@ -18,7 +18,7 @@ METRICS_PATH = Path("reports/checkpoint3_fashion_metrics.json")
 
 
 @cache
-def get_model() -> CandidateRanker:
+def load_model() -> CandidateRanker:
     path = get_settings().models_dir / MODEL_NAME / "model.parquet"
     return MODELS[MODEL_NAME].load(path)
 
@@ -49,7 +49,11 @@ def get_history(session: Session, limit: int, offset: int) -> list[HistoryRespon
 
 
 def get_stats(session: Session) -> StatsResponse:
-    durations = session.scalars(select(Prediction.duration_ms)).all()
+    durations = [
+        value
+        for value in session.scalars(select(Prediction.response_ms))
+        if value is not None
+    ]
     if not durations:
         return StatsResponse(total=0, p50_ms=0, p95_ms=0, p99_ms=0)
 

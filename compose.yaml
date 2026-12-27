@@ -24,7 +24,7 @@ services:
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?}
       JWT_SECRET: ${JWT_SECRET:?}
     volumes:
-      - ./data/models:/app/data/models:ro
+      - ./data/models:/app/data/models:ro,Z
     depends_on:
       db:
         condition: service_healthy
